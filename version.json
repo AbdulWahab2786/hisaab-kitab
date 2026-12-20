@@ -1,6 +1,6 @@
 {
-  "version": "1.1.1",
-  "versionCode": 4,
+  "version": "1.1.2",
+  "versionCode": 5,
   "apkUrl": "https://github.com/AbdulWahab2786/hisaab-kitab/releases/latest/download/HisaabKitab.apk",
-  "releaseNotes": "Fixed PDF statement download to save directly in Downloads and open automatically with Bank Mini-Statement layout."
+  "releaseNotes": "Removed old customer name dropdown suggestions when adding a new job so you can enter new customer names cleanly."
 }

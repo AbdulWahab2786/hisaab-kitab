@@ -730,7 +730,7 @@
       <div class="storage-warning" id="storageWarning" role="alert" hidden></div>
       <header class="topbar">
         <div class="topbar-left"><img class="topbar-logo" src="./codex-clipboard-fc4981cf-e1ef-4c4f-b420-d57eb681c6e9.png" alt="Hisaab Kitab"><h1 class="page-heading" id="topTitle">Home</h1></div>
-        <div class="top-actions"><button type="button" class="button reminder-trigger" id="reminderButton" aria-label="Open reminders"><span aria-hidden="true">🔔</span><span class="profile-trigger-label">Reminders</span><span class="reminder-badge" id="reminderBadgeCount" hidden>0</span></button><details class="profile-menu" id="profileMenu"><summary class="profile-trigger" aria-label="Settings and backup"><span class="profile-avatar" aria-hidden="true">HK</span><span class="profile-trigger-label">Settings</span><span aria-hidden="true">⌄</span></summary><div class="profile-menu-panel"><div class="profile-menu-heading"><strong>Hisaab Kitab</strong><span>Local data · Drive backups on demand</span></div><button type="button" class="button button-small" id="pdfReportButton">Download PDF statement</button><button type="button" class="button button-small" id="googleDriveButton">Google Drive backups</button><button type="button" class="button button-small" id="exportButton">Export backup</button><button type="button" class="button button-small" id="importButton">Import backup</button><button type="button" class="button button-small" id="checkUpdateButton">Check for updates (v1.1.1)</button></div></details><input type="file" id="backupFile" accept="application/json,.json" hidden></div>
+        <div class="top-actions"><button type="button" class="button reminder-trigger" id="reminderButton" aria-label="Open reminders"><span aria-hidden="true">🔔</span><span class="profile-trigger-label">Reminders</span><span class="reminder-badge" id="reminderBadgeCount" hidden>0</span></button><details class="profile-menu" id="profileMenu"><summary class="profile-trigger" aria-label="Settings and backup"><span class="profile-avatar" aria-hidden="true">HK</span><span class="profile-trigger-label">Settings</span><span aria-hidden="true">⌄</span></summary><div class="profile-menu-panel"><div class="profile-menu-heading"><strong>Hisaab Kitab</strong><span>Local data · Drive backups on demand</span></div><button type="button" class="button button-small" id="pdfReportButton">Download PDF statement</button><button type="button" class="button button-small" id="googleDriveButton">Google Drive backups</button><button type="button" class="button button-small" id="exportButton">Export backup</button><button type="button" class="button button-small" id="importButton">Import backup</button><button type="button" class="button button-small" id="checkUpdateButton">Check for updates (v1.1.2)</button></div></details><input type="file" id="backupFile" accept="application/json,.json" hidden></div>
       </header>
       <section class="content" id="pageContent"></section>
     </main>
@@ -770,7 +770,7 @@
       <div class="modal-body">
         <input type="hidden" id="jobId">
         <div class="form-grid">
-              <div class="field full"><label for="customerName">Customer name</label><input id="customerName" list="customerNameOptions" required maxlength="80" autocomplete="off" placeholder="Name as shown in UC payments"><datalist id="customerNameOptions"></datalist></div>
+              <div class="field full"><label for="customerName">Customer name</label><input id="customerName" required maxlength="80" autocomplete="off" placeholder="Name as shown in UC payments"></div>
           <div class="field full"><label for="customerPhone">Customer mobile number</label><input id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="e.g. +91 98765 43210"></div>
           <div class="field" id="jobDueDateField"><label for="jobDueDate">Complete by</label><input id="jobDueDate" type="date"><small>Last date by which this job should be finished.</small></div>
           <div class="field" id="jobDueTimeField"><label for="jobDueTime">Scheduled time (optional)</label><input id="jobDueTime" type="time"><small>Local time for 30-minute pre-job reminder.</small></div>
@@ -1043,8 +1043,8 @@
         return `${dateText(job.dueDate)}${timeText}`;
       }
 
-      const APP_VERSION = '1.1.1';
-      const APP_VERSION_CODE = 4;
+      const APP_VERSION = '1.1.2';
+      const APP_VERSION_CODE = 5;
       const VERSION_CHECK_URL = 'https://abdulwahab2786.github.io/hisaab-kitab/version.json';
       const BACKUP_META_KEY = 'hisaab-backup-reminder-v1';
       let availableAppUpdate = null;
@@ -2664,7 +2664,6 @@
       function openJobDialog(jobId = '', defaultCustomer = '', defaultPhone = '') {
         const form = document.getElementById('jobForm');
         form.reset();
-        document.getElementById('customerNameOptions').innerHTML = customerGroups().map(customer => `<option value="${escapeHtml(customer.name)}">`).join('');
         const job = jobId ? getJob(jobId) : null;
         document.getElementById('jobDialogTitle').textContent = job ? 'Edit job' : 'Add a job';
         document.getElementById('jobId').value = job ? job.id : '';
